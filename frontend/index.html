@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FINWISE — Your Financial Twin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E1220;
+    --bg-grad:#0B0E19;
+    --surface:#161B2C;
+    --surface-2:#1E2438;
+    --border:#2A3149;
+    --text:#EDEFF6;
+    --text-dim:#8991AC;
+    --text-faint:#5B6280;
+    --twin:#7C86FF;
+    --twin-soft:rgba(124,134,255,.14);
+    --grow:#35D0A0;
+    --grow-soft:rgba(53,208,160,.14);
+    --spend:#F2B84B;
+    --spend-soft:rgba(242,184,75,.14);
+    --risk-high:#F2645A;
+    --radius:16px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(1100px 560px at 12% -10%, rgba(124,134,255,.16), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(53,208,160,.10), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.5;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace; font-variant-numeric:tabular-nums;}
+  .display{font-family:'Fraunces', serif;}
+  a{color:inherit;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+
+  /* NAV */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(14,18,32,.72);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:16px 28px; max-width:1080px; margin:0 auto;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Fraunces', serif; font-weight:600; font-size:19px; letter-spacing:.2px;}
+  .brand .dot{width:9px; height:9px; border-radius:50%; background:var(--twin); box-shadow:0 0 0 4px var(--twin-soft);}
+  .nav-links{display:flex; gap:28px; font-size:14px; color:var(--text-dim);}
+  .nav-links a{text-decoration:none; transition:color .15s;}
+  .nav-links a:hover{color:var(--text);}
+
+  /* HERO */
+  .hero{padding:96px 0 64px; position:relative;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--twin); background:var(--twin-soft); border:1px solid rgba(124,134,255,.3);
+    padding:6px 12px; border-radius:100px; margin-bottom:26px;
+  }
+  .hero h1{
+    font-size:clamp(38px, 6vw, 64px); font-weight:500; line-height:1.05; letter-spacing:-.01em;
+    max-width:780px;
+  }
+  .hero h1 em{font-style:italic; color:var(--twin); font-weight:500;}
+  .hero p.sub{
+    margin-top:22px; font-size:18px; color:var(--text-dim); max-width:560px; line-height:1.6;
+  }
+  .hero-cta{display:flex; gap:14px; margin-top:36px; flex-wrap:wrap;}
+  .btn{
+    font-family:'Inter', sans-serif; font-weight:600; font-size:14.5px; border:none; cursor:pointer;
+    padding:13px 22px; border-radius:10px; transition:transform .12s, opacity .12s, box-shadow .12s;
+  }
+  .btn:active{transform:scale(.98);}
+  .btn-primary{background:var(--twin); color:#0E1220; box-shadow:0 8px 24px -8px rgba(124,134,255,.55);}
+  .btn-primary:hover{opacity:.92;}
+  .btn-ghost{background:transparent; color:var(--text); border:1px solid var(--border);}
+  .btn-ghost:hover{border-color:var(--text-faint);}
+
+  /* mini forecast strip in hero */
+  .hero-line{margin-top:64px; border-top:1px solid var(--border); padding-top:22px; display:flex; gap:40px; flex-wrap:wrap;}
+  .hero-stat .k{font-size:12px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px;}
+  .hero-stat .v{font-family:'IBM Plex Mono', monospace; font-size:20px; font-weight:600;}
+
+  section{padding:80px 0;}
+  .section-head{margin-bottom:40px; max-width:640px;}
+  .section-head .tag{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--text-faint); letter-spacing:.08em; text-transform:uppercase; margin-bottom:12px;}
+  .section-head h2{font-family:'Fraunces', serif; font-weight:500; font-size:clamp(26px,3.4vw,36px); letter-spacing:-.01em;}
+  .section-head p{color:var(--text-dim); margin-top:12px; font-size:15.5px;}
+
+  /* CONNECT */
+  .personal-info-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:26px; margin-bottom:24px; transition:box-shadow .3s, border-color .3s;}
+  .personal-info-card.highlight-pulse{border-color:var(--twin); box-shadow:0 0 0 4px var(--twin-soft);}
+  .personal-info-card .profile-section:last-of-type{margin-bottom:0;}
+  .personal-info-save-row{display:flex; align-items:center; gap:12px; margin-top:6px;}
+  .personal-info-save-row .btn{padding:12px 24px;}
+
+  .source-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:22px 18px; cursor:pointer; transition:border-color .15s, background .15s;
+    display:flex; flex-direction:column; gap:10px; text-align:left;
+  }
+  .source-card:hover{border-color:var(--text-faint);}
+  .source-card.on{border-color:var(--grow); background:var(--grow-soft);}
+  .source-card .icon{font-size:22px;}
+  .source-card .name{font-weight:600; font-size:14.5px;}
+  .source-card .desc{font-size:12.5px; color:var(--text-dim); line-height:1.4;}
+  .source-card .state{font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-faint); margin-top:auto; padding-top:6px;}
+  .source-card.on .state{color:var(--grow);}
+
+  .upload-row{
+    margin-top:20px; display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+    background:var(--surface); border:1px dashed var(--border); border-radius:var(--radius); padding:18px 20px;
+  }
+  .upload-row .file-label{
+    display:inline-flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600;
+    background:var(--surface-2); border:1px solid var(--border); padding:9px 16px; border-radius:9px; cursor:pointer;
+  }
+  .upload-row .file-label:hover{border-color:var(--text-faint);}
+  .upload-note{font-size:12.5px; color:var(--text-faint); flex:1; min-width:220px;}
+  #csvStatus{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--grow);}
+
+  .connect-cta{margin-top:28px; display:flex; align-items:center; gap:18px; flex-wrap:wrap;}
+  #twinStatus{font-size:13.5px; color:var(--text-dim);}
+
+  /* DASHBOARD */
+  #dashboard{display:none;}
+  #dashboard.show{display:block;}
+  .metric-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+  @media(max-width:820px){.metric-grid{grid-template-columns:repeat(2,1fr);}}
+  .metric-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px;}
+  .metric-card .k{font-size:12px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.06em; margin-bottom:10px;}
+  .metric-card .v{font-family:'IBM Plex Mono', monospace; font-size:23px; font-weight:600;}
+  .metric-card .d{font-size:12px; color:var(--grow); margin-top:6px;}
+  .metric-card .d.warn{color:var(--spend);}
+  .metric-card .d.bad{color:var(--risk-high);}
+
+  .dash-lower{display:grid; grid-template-columns:1.2fr 1fr; gap:16px; margin-top:16px;}
+  @media(max-width:820px){.dash-lower{grid-template-columns:1fr;}}
+  .panel{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px;}
+  .panel h3{font-family:'Fraunces', serif; font-weight:500; font-size:18px; margin-bottom:16px;}
+  .bar-row{display:flex; align-items:center; gap:12px; margin-bottom:12px; font-size:13px;}
+  .bar-row .label{width:110px; color:var(--text-dim); flex-shrink:0;}
+  .bar-track{flex:1; height:8px; background:var(--surface-2); border-radius:6px; overflow:hidden;}
+  .bar-fill{height:100%; border-radius:6px;}
+  .bar-row .amt{font-family:'IBM Plex Mono', monospace; width:78px; text-align:right; flex-shrink:0; color:var(--text-dim);}
+
+  .insight-list{display:flex; flex-direction:column; gap:12px;}
+  .insight{display:flex; gap:10px; font-size:13.5px; color:var(--text-dim); line-height:1.5;}
+  .insight .b{color:var(--twin); flex-shrink:0;}
+
+  /* SIMULATOR */
+  .sim-panel{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:28px;}
+  .sim-controls{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:8px;}
+  @media(max-width:700px){.sim-controls{grid-template-columns:1fr;}}
+  .field label{display:block; font-size:12.5px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.05em; margin-bottom:10px;}
+  .field .value-row{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;}
+  .field .value-row .num{font-family:'IBM Plex Mono', monospace; font-size:20px; font-weight:600;}
+  input[type=range]{
+    -webkit-appearance:none; width:100%; height:4px; border-radius:4px; background:var(--surface-2); outline:none;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none; width:18px; height:18px; border-radius:50%; background:var(--twin);
+    box-shadow:0 0 0 4px var(--twin-soft); cursor:pointer; border:2px solid #0E1220;
+  }
+  input[type=text]{
+    width:100%; background:var(--surface-2); border:1px solid var(--border); color:var(--text);
+    padding:12px 14px; border-radius:9px; font-size:14.5px; font-family:'Inter',sans-serif;
+  }
+  input[type=text]:focus{outline:none; border-color:var(--twin);}
+
+  .fork-wrap{margin-top:32px;}
+  svg#forkSvg{width:100%; height:auto; display:block;}
+  .fork-path{fill:none; stroke-width:3;}
+  .node-label{font-family:'IBM Plex Mono', monospace; font-size:12px; fill:var(--text-dim);}
+  .node-value{font-family:'IBM Plex Mono', monospace; font-size:15px; font-weight:600;}
+
+  .outcome-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:24px;}
+  @media(max-width:700px){.outcome-grid{grid-template-columns:1fr;}}
+  .outcome-card{border-radius:var(--radius); padding:22px; border:1px solid var(--border);}
+  .outcome-card.spend{background:var(--spend-soft); border-color:rgba(242,184,75,.35);}
+  .outcome-card.grow{background:var(--grow-soft); border-color:rgba(53,208,160,.35);}
+  .outcome-card .head{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;}
+  .outcome-card .title{font-weight:600; font-size:14.5px;}
+  .risk-pill{font-family:'IBM Plex Mono', monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; padding:4px 10px; border-radius:100px;}
+  .risk-pill.low{background:rgba(53,208,160,.2); color:var(--grow);}
+  .risk-pill.med{background:rgba(242,184,75,.22); color:var(--spend);}
+  .risk-pill.high{background:rgba(242,100,90,.22); color:var(--risk-high);}
+  .outcome-card .big{font-family:'IBM Plex Mono', monospace; font-size:27px; font-weight:600; margin-bottom:4px;}
+  .outcome-card .cap{font-size:12.5px; color:var(--text-dim);}
+  .outcome-card ul{margin-top:14px; padding-left:0; list-style:none; display:flex; flex-direction:column; gap:6px;}
+  .outcome-card li{font-size:12.5px; color:var(--text-dim); display:flex; justify-content:space-between;}
+  .outcome-card li b{color:var(--text); font-weight:600; font-family:'IBM Plex Mono', monospace;}
+
+  footer{border-top:1px solid var(--border); padding:36px 0; margin-top:40px;}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;}
+  footer .fnote{font-size:12px; color:var(--text-faint); max-width:520px; line-height:1.6;}
+
+  /* AUTH WIDGET */
+  .auth-box{display:flex; align-items:center; gap:8px; font-size:13px;}
+  .auth-box input{
+    background:var(--surface-2); border:1px solid var(--border); color:var(--text);
+    border-radius:8px; padding:7px 10px; font-size:13px; width:130px; font-family:'Inter',sans-serif;
+  }
+  .auth-box input:focus{outline:none; border-color:var(--twin);}
+  .auth-btn{
+    background:var(--twin-soft); color:var(--twin); border:1px solid rgba(124,134,255,.35);
+    border-radius:8px; padding:7px 12px; font-size:12.5px; font-weight:600; cursor:pointer;
+  }
+  .auth-btn:hover{background:rgba(124,134,255,.22);}
+  .auth-status{font-size:12.5px; color:var(--text-dim); display:flex; align-items:center; gap:10px;}
+  .auth-status b{color:var(--grow);}
+  .auth-msg{font-size:12px; color:var(--risk-high); margin-left:4px;}
+  .auth-signout{background:none; border:none; color:var(--text-faint); font-size:12px; cursor:pointer; text-decoration:underline;}
+
+  /* NAV SIGN-IN TRIGGER */
+  .signin-trigger{
+    font-family:'Inter', sans-serif; font-weight:600; font-size:13.5px; cursor:pointer;
+    background:var(--twin); color:#0E1220; border:none; padding:9px 18px; border-radius:9px;
+    transition:opacity .12s;
+  }
+  .signin-trigger:hover{opacity:.9;}
+
+  /* AUTH MODAL */
+  .modal-overlay{
+    display:none; position:fixed; inset:0; z-index:100;
+    background:rgba(8,10,18,.6); backdrop-filter:blur(4px);
+    align-items:center; justify-content:center; padding:20px;
+  }
+  .modal-overlay.show{display:flex;}
+  .auth-modal{
+    width:100%; max-width:380px; background:var(--surface); border:1px solid var(--border);
+    border-radius:18px; padding:32px; position:relative;
+    box-shadow:0 30px 80px -20px rgba(0,0,0,.6);
+  }
+  .modal-close{
+    position:absolute; top:16px; right:16px; background:none; border:none; color:var(--text-faint);
+    font-size:20px; line-height:1; cursor:pointer; padding:4px;
+  }
+  .modal-close:hover{color:var(--text);}
+  .auth-modal .brand{justify-content:center; margin-bottom:22px;}
+  .auth-tabs{display:flex; gap:4px; background:var(--surface-2); border-radius:10px; padding:4px; margin-bottom:24px;}
+  .auth-tab{
+    flex:1; text-align:center; padding:9px 0; font-size:13.5px; font-weight:600; color:var(--text-dim);
+    background:none; border:none; border-radius:8px; cursor:pointer; transition:background .15s, color .15s;
+  }
+  .auth-tab.active{background:var(--twin); color:#0E1220;}
+  .auth-field{margin-bottom:16px;}
+  .auth-field label{display:block; font-size:12px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.05em; margin-bottom:8px;}
+  .auth-field input{
+    width:100%; background:var(--surface-2); border:1px solid var(--border); color:var(--text);
+    padding:12px 14px; border-radius:9px; font-size:14.5px; font-family:'Inter',sans-serif;
+  }
+  .auth-field input:focus{outline:none; border-color:var(--twin);}
+  .auth-submit{
+    width:100%; margin-top:6px; background:var(--twin); color:#0E1220; border:none; font-weight:700;
+    font-size:14.5px; padding:13px; border-radius:10px; cursor:pointer; transition:opacity .12s;
+  }
+  .auth-submit:hover{opacity:.92;}
+  .auth-submit:disabled{opacity:.6; cursor:default;}
+  .auth-modal .auth-msg{
+    display:block; text-align:center; margin:14px 0 0; font-size:13px; min-height:16px;
+  }
+  .auth-switch{text-align:center; margin-top:18px; font-size:12.5px; color:var(--text-faint);}
+  .auth-switch a{color:var(--twin); text-decoration:none; cursor:pointer; font-weight:600;}
+
+  /* AI CHAT WIDGET */
+  #chatWidget{position:fixed; right:22px; bottom:22px; z-index:80; display:flex; flex-direction:column; align-items:flex-end;}
+  .chat-toggle{
+    width:56px; height:56px; border-radius:50%; border:none; cursor:pointer;
+    background:var(--twin); color:#0E1220; font-size:24px; line-height:1;
+    box-shadow:0 10px 28px -8px rgba(124,134,255,.6); transition:transform .15s;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .chat-toggle:hover{transform:scale(1.05);}
+  .chat-toggle .badge{
+    position:absolute; top:-3px; right:-3px; width:11px; height:11px; border-radius:50%;
+    background:var(--grow); border:2px solid var(--bg);
+  }
+  .chat-panel{
+    display:none; flex-direction:column; width:340px; max-width:calc(100vw - 44px); height:460px;
+    background:var(--surface); border:1px solid var(--border); border-radius:16px;
+    box-shadow:0 24px 60px -16px rgba(0,0,0,.55); margin-bottom:14px; overflow:hidden;
+  }
+  .chat-panel.open{display:flex;}
+  .chat-header{
+    display:flex; align-items:center; justify-content:space-between; padding:14px 16px;
+    border-bottom:1px solid var(--border); background:var(--surface-2);
+  }
+  .chat-header .chat-title{display:flex; align-items:center; gap:8px; font-weight:600; font-size:14px;}
+  .chat-header .chat-title .dot{width:8px; height:8px; border-radius:50%; background:var(--twin); box-shadow:0 0 0 3px var(--twin-soft);}
+  .chat-close{background:none; border:none; color:var(--text-faint); font-size:19px; cursor:pointer; padding:2px 6px;}
+  .chat-close:hover{color:var(--text);}
+  .chat-messages{flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:12px;}
+  .chat-msg{max-width:85%; font-size:13.5px; line-height:1.5; padding:10px 13px; border-radius:12px; white-space:pre-wrap;}
+  .chat-msg.assistant{align-self:flex-start; background:var(--surface-2); color:var(--text); border-bottom-left-radius:4px;}
+  .chat-msg.user{align-self:flex-end; background:var(--twin-soft); color:var(--text); border:1px solid rgba(124,134,255,.3); border-bottom-right-radius:4px;}
+  .chat-msg.error{align-self:flex-start; background:rgba(242,100,90,.14); color:var(--risk-high); border:1px solid rgba(242,100,90,.3);}
+  .chat-msg.typing{align-self:flex-start; color:var(--text-faint); font-style:italic;}
+  .chat-form{display:flex; gap:8px; padding:12px; border-top:1px solid var(--border);}
+  .chat-form input{
+    flex:1; background:var(--surface-2); border:1px solid var(--border); color:var(--text);
+    padding:10px 12px; border-radius:9px; font-size:13.5px; font-family:'Inter',sans-serif;
+  }
+  .chat-form input:focus{outline:none; border-color:var(--twin);}
+  .chat-send{
+    width:38px; height:38px; flex-shrink:0; border-radius:9px; border:none; cursor:pointer;
+    background:var(--twin); color:#0E1220; font-size:15px; display:flex; align-items:center; justify-content:center;
+  }
+  .chat-send:disabled{opacity:.5; cursor:default;}
+  .chat-send:hover:not(:disabled){opacity:.9;}
+
+  /* PROFILE (nav trigger + modal) */
+  .profile-trigger{
+    font-family:'Inter', sans-serif; font-weight:600; font-size:13px; cursor:pointer;
+    background:none; color:var(--text-dim); border:1px solid var(--border); padding:8px 14px;
+    border-radius:9px; margin-right:8px; transition:border-color .12s, color .12s;
+  }
+  .profile-trigger:hover{border-color:var(--twin); color:var(--text);}
+  .profile-modal{max-width:480px; max-height:85vh; overflow-y:auto;}
+  .profile-section{margin-bottom:26px;}
+  .profile-section h4{font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--text-faint); margin:0 0 14px;}
+  .salary-row{display:flex; gap:10px;}
+  .salary-row .auth-field{flex:1; margin-bottom:0;}
+  .salary-row select{
+    width:100%; background:var(--surface-2); border:1px solid var(--border); color:var(--text);
+    padding:12px 10px; border-radius:9px; font-size:14px; font-family:'Inter',sans-serif;
+  }
+  .entry-row{
+    display:flex; gap:8px; align-items:flex-end; margin-bottom:10px; padding:12px;
+    background:var(--surface-2); border:1px solid var(--border); border-radius:10px;
+  }
+  .entry-row .entry-field{flex:1; min-width:0;}
+  .entry-row .entry-field label{display:block; font-size:10.5px; color:var(--text-faint); text-transform:uppercase; margin-bottom:5px;}
+  .entry-row input, .entry-row select{
+    width:100%; background:var(--bg); border:1px solid var(--border); color:var(--text);
+    padding:8px 10px; border-radius:7px; font-size:13px; font-family:'Inter',sans-serif;
+  }
+  .entry-row input:focus, .entry-row select:focus{outline:none; border-color:var(--twin);}
+  .entry-row{flex-wrap:wrap;}
+  .entry-row .entry-field{min-width:120px;}
+  .entry-remove{
+    background:none; border:none; color:var(--risk-high); font-size:18px; cursor:pointer;
+    padding:6px 8px; flex-shrink:0; line-height:1;
+  }
+  .entry-add{
+    width:100%; background:none; border:1px dashed var(--border); color:var(--text-dim);
+    padding:10px; border-radius:9px; font-size:13px; cursor:pointer; margin-top:2px;
+  }
+  .entry-add:hover{border-color:var(--twin); color:var(--text);}
+  .entry-empty{font-size:12.5px; color:var(--text-faint); padding:4px 2px 12px;}
+  .profile-save-row{display:flex; align-items:center; gap:12px; margin-top:8px;}
+  .profile-save-row .auth-submit{margin-top:0;}
+  .profile-saved-note{font-size:12px; color:var(--grow);}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>finwise</div>
+    <div class="nav-links">
+      <a href="#connect">My Info</a>
+      <a href="#dashboard-anchor">Your Twin</a>
+      <a href="#simulate">Simulate</a>
+    </div>
+    <div id="authArea">
+      <button class="signin-trigger" id="openAuthBtn">Sign in</button>
+      <div class="auth-status" id="authStatus" style="display:none;">
+        Signed in as <b id="authEmailLabel"></b>
+        <button class="auth-signout" id="signOutBtn">Sign out</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="modal-overlay" id="authOverlay">
+  <div class="auth-modal">
+    <button class="modal-close" id="closeAuthBtn" aria-label="Close">&times;</button>
+    <div class="brand"><span class="dot"></span>finwise</div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin">Log in</button>
+      <button class="auth-tab" id="tabRegister">Register</button>
+    </div>
+
+    <form id="loginFormEl">
+      <div class="auth-field">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="you@example.com" required>
+      </div>
+      <div class="auth-field" style="margin-bottom:0;">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="auth-submit" id="loginSubmitBtn">Log in</button>
+    </form>
+
+    <form id="registerFormEl" style="display:none;">
+      <div class="auth-field">
+        <label>Name</label>
+        <input type="text" id="registerName" placeholder="Your name" required>
+      </div>
+      <div class="auth-field">
+        <label>Email</label>
+        <input type="email" id="registerEmail" placeholder="you@example.com" required>
+      </div>
+      <div class="auth-field" style="margin-bottom:0;">
+        <label>Password</label>
+        <input type="password" id="registerPassword" placeholder="At least 8 characters" required>
+      </div>
+      <button type="submit" class="auth-submit" id="registerSubmitBtn">Create account</button>
+    </form>
+
+    <span class="auth-msg" id="authMsg"></span>
+
+    <div class="auth-switch" id="switchToRegister">New here? <a id="switchToRegisterLink">Create an account</a></div>
+    <div class="auth-switch" id="switchToLogin" style="display:none;">Already have an account? <a id="switchToLoginLink">Log in</a></div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">AI Financial Twin</div>
+    <h1>Every rupee you spend<br>has <em>a future self</em> attached to it.</h1>
+    <p class="sub">FINWISE builds a living model of your money from your real accounts and statements, then lets you test decisions before you make them — not after.</p>
+    <div class="hero-cta">
+      <a href="#connect" class="btn btn-primary">Build my twin →</a>
+      <a href="#simulate" class="btn btn-ghost">See the simulator</a>
+    </div>
+    <div class="hero-line">
+      <div class="hero-stat"><div class="k">Data sources</div><div class="v">Bank · Card · Investments · Loans</div></div>
+      <div class="hero-stat"><div class="k">Output</div><div class="v">Two futures, side by side</div></div>
+      <div class="hero-stat"><div class="k">Setup</div><div class="v mono" style="color:var(--grow)">~40 seconds</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="connect">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">Step 1 — Your info</div>
+      <h2>Tell your twin about you</h2>
+      <p>Add your salary, loans, and assets so FINWISE — and the AI assistant — can reason accurately about your finances. You can also drop in a bank statement (CSV) and FINWISE will read it directly in your browser; nothing is uploaded anywhere.</p>
+    </div>
+
+    <div class="personal-info-card">
+      <div class="profile-section">
+        <h4>Salary</h4>
+        <div class="salary-row">
+          <div class="auth-field">
+            <label>Amount</label>
+            <input type="number" id="dashSalaryAmount" min="0" step="1" placeholder="65000">
+          </div>
+          <div class="auth-field">
+            <label>Frequency</label>
+            <select id="dashSalaryFrequency">
+              <option value="monthly">Monthly</option>
+              <option value="annual">Annual</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-section">
+        <h4>Loans</h4>
+        <div id="dashLoanRows"></div>
+        <div class="entry-empty" id="dashLoanEmptyNote" style="display:none;">No loans added yet.</div>
+        <button type="button" class="entry-add" id="dashAddLoanBtn">+ Add a loan</button>
+      </div>
+
+      <div class="profile-section">
+        <h4>Assets</h4>
+        <p class="entry-empty" style="padding-top:0;">An asset is something that grows or pays you back — a SIP, FD, rental property, or stocks. Add what it's worth and, if it pays out monthly (rent, FD interest, SIP returns), how much — that gets counted as income.</p>
+        <div id="dashAssetRows"></div>
+        <div class="entry-empty" id="dashAssetEmptyNote" style="display:none;">No assets added yet.</div>
+        <button type="button" class="entry-add" id="dashAddAssetBtn">+ Add an asset</button>
+      </div>
+
+      <div class="personal-info-save-row">
+        <button type="button" class="btn btn-primary" id="dashProfileSaveBtn">Save my info</button>
+        <span class="profile-saved-note" id="dashProfileSavedNote"></span>
+        <span class="auth-msg" id="dashProfileMsg"></span>
+      </div>
+    </div>
+
+    <div class="upload-row">
+      <label class="file-label" for="csvInput">⬆ Upload bank statement (.csv)</label>
+      <input type="file" id="csvInput" accept=".csv" style="display:none">
+      <span class="upload-note">Expected columns: date, description, amount — one row per transaction. Positive = income, negative = expense.</span>
+      <span id="csvStatus"></span>
+    </div>
+
+    <div class="connect-cta">
+      <button class="btn btn-primary" id="buildTwinBtn">Build my financial twin</button>
+      <span id="twinStatus">Using illustrative sample data until you add your info or upload a statement.</span>
+    </div>
+  </div>
+</section>
+
+<div id="dashboard-anchor"></div>
+<section id="dashboard">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">Step 2 — Your twin</div>
+      <h2 id="twinHeadline">Today, financially</h2>
+      <p>This is the baseline FINWISE will use for every simulation below.</p>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric-card"><div class="k">Balance</div><div class="v mono" id="mBalance">—</div><div class="d" id="mBalanceD"></div></div>
+      <div class="metric-card"><div class="k">Monthly savings</div><div class="v mono" id="mSavings">—</div><div class="d" id="mSavingsD"></div></div>
+      <div class="metric-card"><div class="k">Outstanding debt</div><div class="v mono" id="mDebt">—</div><div class="d" id="mDebtD"></div></div>
+      <div class="metric-card"><div class="k">Emergency runway</div><div class="v mono" id="mRunway">—</div><div class="d" id="mRunwayD"></div></div>
+    </div>
+
+    <div class="dash-lower">
+      <div class="panel">
+        <h3>Where the money goes</h3>
+        <div id="breakdownBars"></div>
+      </div>
+      <div class="panel">
+        <h3>What FINWISE notices</h3>
+        <div class="insight-list" id="insightList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="simulate">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">Step 3 — Simulate</div>
+      <h2>What if I buy it?</h2>
+      <p>Describe a decision, set an amount and a time horizon. FINWISE forks your twin into two futures so you can compare them before you spend.</p>
+    </div>
+
+    <div class="sim-panel">
+      <div class="field" style="margin-bottom:24px;">
+        <label>What are you deciding on?</label>
+        <input type="text" id="decisionText" value="Buy a laptop">
+      </div>
+
+      <div class="sim-controls">
+        <div class="field">
+          <div class="value-row"><label style="margin:0;">Amount</label><span class="num mono" id="amountVal">₹90,000</span></div>
+          <input type="range" id="amountSlider" min="5000" max="300000" step="1000" value="90000">
+        </div>
+        <div class="field">
+          <div class="value-row"><label style="margin:0;">Time horizon</label><span class="num mono" id="monthsVal">6 months</span></div>
+          <input type="range" id="monthsSlider" min="1" max="24" step="1" value="6">
+        </div>
+      </div>
+
+      <div class="fork-wrap">
+        <svg id="forkSvg" viewBox="0 0 900 260" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+
+      <div class="outcome-grid">
+        <div class="outcome-card grow">
+          <div class="head">
+            <div class="title">🟢 Don't buy</div>
+            <span class="risk-pill low" id="growRiskPill">LOW RISK</span>
+          </div>
+          <div class="big mono" id="growBalance">—</div>
+          <div class="cap">Projected balance at the end of the horizon</div>
+          <ul>
+            <li>Emergency runway <b id="growRunway">—</b></li>
+            <li>Total saved over period <b id="growSaved">—</b></li>
+          </ul>
+        </div>
+        <div class="outcome-card spend">
+          <div class="head">
+            <div class="title" id="spendTitle">🟡 Buy the laptop</div>
+            <span class="risk-pill med" id="spendRiskPill">MEDIUM RISK</span>
+          </div>
+          <div class="big mono" id="spendBalance">—</div>
+          <div class="cap">Projected balance at the end of the horizon</div>
+          <ul>
+            <li>Emergency runway <b id="spendRunway">—</b></li>
+            <li>Goal delay caused <b id="spendDelay">—</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand" style="font-size:15px;"><span class="dot"></span>finwise</div>
+    <div class="fnote">Demo build. Sign in to connect sources and build a real twin via the FINWISE API — otherwise you're viewing illustrative sample data. This is not financial advice.</div>
+  </div>
+</footer>
+
+<div id="chatWidget">
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-header">
+      <div class="chat-title"><span class="dot"></span>FINWISE Assistant</div>
+      <button class="chat-close" id="chatCloseBtn" aria-label="Close chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg assistant">Hi! Ask me about your financial twin — try "Can I afford this?" or "Where can I cut spending?"</div>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <input type="text" id="chatInput" placeholder="Ask about your finances…" autocomplete="off" maxlength="2000">
+      <button type="submit" class="chat-send" id="chatSendBtn" aria-label="Send">➤</button>
+    </form>
+  </div>
+  <button class="chat-toggle" id="chatToggleBtn" aria-label="Open assistant">💬</button>
+</div>
+
+<script>
+/* ============================================================
+   FINWISE frontend <-> backend wiring
+   Backend must be running locally, default http://localhost:4000
+   ============================================================ */
+const API_BASE = 'http://localhost:4000/api';
+
+/* ---------- sample baseline (shown until you sign in + build a real twin) ---------- */
+const SAMPLE = {
+  balance: 124000,
+  income: 65000,
+  expenses: 41200,
+  savings: 23800,
+  debt: 45000,
+  subscriptions: 2400,
+  emergencyFund: 72000,
+  runwayMonths: 1.7,
+  savingsRate: 36.6,
+  breakdown: [
+    {label:'Rent & bills', amount:22000, color:'#7C86FF'},
+    {label:'Food', amount:9200, color:'#35D0A0'},
+    {label:'Transport', amount:4600, color:'#F2B84B'},
+    {label:'Subscriptions', amount:2400, color:'#F2645A'},
+    {label:'Other', amount:3000, color:'#8991AC'},
+  ],
+  insights: []
+};
+
+let twin = JSON.parse(JSON.stringify(SAMPLE));
+let authToken = null;   // held in memory only — lost on refresh, log in again
+let authEmail = null;
+
+/* ---------- tiny fetch helper ---------- */
+async function api(path, { method='GET', body, isForm=false } = {}){
+  const headers = {};
+  if(authToken) headers['Authorization'] = `Bearer ${authToken}`;
+  if(body && !isForm) headers['Content-Type'] = 'application/json';
+
+  const res = await fetch(`${API_BASE}${path}`, {
+    method,
+    headers,
+    body: isForm ? body : (body ? JSON.stringify(body) : undefined)
+  });
+
+  let data = null;
+  try{ data = await res.json(); }catch{ /* e.g. 204 No Content */ }
+
+  if(!res.ok){
+    throw new Error((data && data.error) || `Request failed (${res.status})`);
+  }
+  return data;
+}
+
+/* ---------- auth ---------- */
+const authMsg = document.getElementById('authMsg');
+const authOverlay = document.getElementById('authOverlay');
+const openAuthBtn = document.getElementById('openAuthBtn');
+const closeAuthBtn = document.getElementById('closeAuthBtn');
+const tabLogin = document.getElementById('tabLogin');
+const tabRegister = document.getElementById('tabRegister');
+const loginFormEl = document.getElementById('loginFormEl');
+const registerFormEl = document.getElementById('registerFormEl');
+const switchToRegister = document.getElementById('switchToRegister');
+const switchToLogin = document.getElementById('switchToLogin');
+
+function openAuthModal(mode = 'login'){
+  authMsg.textContent = '';
+  authOverlay.classList.add('show');
+  setAuthMode(mode);
+}
+
+function closeAuthModal(){
+  authOverlay.classList.remove('show');
+  authMsg.textContent = '';
+}
+
+function setAuthMode(mode){
+  const isLogin = mode === 'login';
+  tabLogin.classList.toggle('active', isLogin);
+  tabRegister.classList.toggle('active', !isLogin);
+  loginFormEl.style.display = isLogin ? 'block' : 'none';
+  registerFormEl.style.display = isLogin ? 'none' : 'block';
+  switchToRegister.style.display = isLogin ? 'block' : 'none';
+  switchToLogin.style.display = isLogin ? 'none' : 'block';
+  authMsg.textContent = '';
+}
+
+openAuthBtn.addEventListener('click', ()=> openAuthModal('login'));
+closeAuthBtn.addEventListener('click', closeAuthModal);
+authOverlay.addEventListener('click', (e)=>{ if(e.target === authOverlay) closeAuthModal(); });
+document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && authOverlay.classList.contains('show')) closeAuthModal(); });
+
+tabLogin.addEventListener('click', ()=> setAuthMode('login'));
+tabRegister.addEventListener('click', ()=> setAuthMode('register'));
+document.getElementById('switchToRegisterLink').addEventListener('click', ()=> setAuthMode('register'));
+document.getElementById('switchToLoginLink').addEventListener('click', ()=> setAuthMode('login'));
+
+function setSignedIn(email){
+  authEmail = email;
+  document.getElementById('openAuthBtn').style.display = 'none';
+  document.getElementById('authStatus').style.display = 'flex';
+  document.getElementById('authEmailLabel').textContent = email;
+  closeAuthModal();
+  loadPersonalInfo();
+  updateTwinStatus();
+}
+
+function setSignedOut(){
+  authToken = null; authEmail = null;
+  document.getElementById('openAuthBtn').style.display = 'inline-block';
+  document.getElementById('authStatus').style.display = 'none';
+  updateTwinStatus();
+}
+
+loginFormEl.addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  const btn = document.getElementById('loginSubmitBtn');
+  authMsg.textContent = '';
+  btn.disabled = true; btn.textContent = 'Logging in…';
+  try{
+    const { token, user } = await api('/auth/login', { method:'POST', body:{ email, password } });
+    authToken = token;
+    setSignedIn(user.email);
+  }catch(err){
+    authMsg.textContent = err.message;
+  }finally{
+    btn.disabled = false; btn.textContent = 'Log in';
+  }
+});
+
+registerFormEl.addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const name = document.getElementById('registerName').value.trim();
+  const email = document.getElementById('registerEmail').value.trim();
+  const password = document.getElementById('registerPassword').value;
+  const btn = document.getElementById('registerSubmitBtn');
+  authMsg.textContent = '';
+  btn.disabled = true; btn.textContent = 'Creating account…';
+  try{
+    const { token, user } = await api('/auth/register', { method:'POST', body:{ name, email, password } });
+    authToken = token;
+    setSignedIn(user.email);
+    // New accounts start with an empty personal info panel — send them
+    // straight to it so FINWISE has something real to work with.
+    document.getElementById('connect').scrollIntoView({ behavior:'smooth', block:'start' });
+    document.querySelector('.personal-info-card').classList.add('highlight-pulse');
+    setTimeout(()=> document.querySelector('.personal-info-card')?.classList.remove('highlight-pulse'), 2200);
+    document.getElementById('dashSalaryAmount').focus();
+  }catch(err){
+    authMsg.textContent = err.message;
+  }finally{
+    btn.disabled = false; btn.textContent = 'Create account';
+  }
+});
+
+document.getElementById('signOutBtn').addEventListener('click', setSignedOut);
+
+function requireAuthOrWarn(){
+  if(!authToken){
+    document.getElementById('twinStatus').textContent = 'Sign in first — the backend needs an account to save your data.';
+    openAuthModal('login');
+    return false;
+  }
+  return true;
+}
+
+function updateTwinStatus(){
+  const el = document.getElementById('twinStatus');
+  if(!authToken){
+    el.textContent = 'Sign in above, then add your info or upload a statement.';
+    return;
+  }
+  const hasInfo = personalInfoLoaded && (Number(document.getElementById('dashSalaryAmount').value) > 0 || loanState.length > 0 || assetState.length > 0);
+  if(csvLoaded && hasInfo){
+    el.textContent = 'Personal info and a statement are both in — click below to build your twin.';
+  } else if(csvLoaded){
+    el.textContent = 'A statement is uploaded — click below to build your twin from it.';
+  } else if(hasInfo){
+    el.textContent = 'Personal info saved — click below to build your twin, or upload a statement too.';
+  } else {
+    el.textContent = 'Signed in. Add your info or upload a statement, then build your twin.';
+  }
+}
+
+/* ---------- CSV upload — now sent to the backend for real parsing ---------- */
+let csvLoaded = false;
+document.getElementById('csvInput').addEventListener('change', async (e)=>{
+  const file = e.target.files[0];
+  if(!file) return;
+  if(!requireAuthOrWarn()) return;
+
+  const statusEl = document.getElementById('csvStatus');
+  statusEl.textContent = 'Uploading…';
+  try{
+    const formData = new FormData();
+    formData.append('statement', file);
+    const { transactionCount, monthsCovered } = await api('/statements/upload', { method:'POST', body: formData, isForm:true });
+    csvLoaded = true;
+    statusEl.textContent = `Parsed ${transactionCount} transactions across ${monthsCovered} month(s) ✓`;
+    updateTwinStatus();
+  }catch(err){
+    statusEl.textContent = err.message;
+  }
+});
+
+/* ---------- build twin / reveal dashboard — fetched from the backend ---------- */
+document.getElementById('buildTwinBtn').addEventListener('click', async ()=>{
+  if(!requireAuthOrWarn()) return;
+  const statusEl = document.getElementById('twinStatus');
+  statusEl.textContent = 'Building your twin…';
+  try{
+    const { twin: fetchedTwin } = await api('/twin');
+    twin = fetchedTwin;
+    statusEl.textContent = `Twin built from: ${twin.dataSource.replace('_',' ')}.`;
+    renderDashboard();
+    document.getElementById('dashboard').classList.add('show');
+    document.getElementById('dashboard-anchor').scrollIntoView({behavior:'smooth'});
+    runSimulation();
+  }catch(err){
+    statusEl.textContent = err.message;
+  }
+});
+
+function inr(n){
+  return '₹' + Math.round(n).toLocaleString('en-IN');
+}
+
+function renderDashboard(){
+  document.getElementById('mBalance').textContent = inr(twin.balance);
+  document.getElementById('mSavings').textContent = inr(twin.savings);
+  document.getElementById('mDebt').textContent = inr(twin.debt);
+  const runwayMonths = twin.runwayMonths ?? (twin.emergencyFund / Math.max(twin.expenses,1));
+  document.getElementById('mRunway').textContent = runwayMonths.toFixed(1) + ' mo';
+
+  const savingsRate = twin.savingsRate ?? (twin.income ? (twin.savings/twin.income*100) : 0);
+  document.getElementById('mSavingsD').textContent = savingsRate.toFixed(0) + '% of income';
+  document.getElementById('mDebtD').textContent = twin.debt > twin.income ? 'Above 1 month income' : 'Below 1 month income';
+  document.getElementById('mDebtD').className = 'd ' + (twin.debt > twin.income ? 'warn' : '');
+  document.getElementById('mRunwayD').textContent = runwayMonths < 3 ? 'Below recommended 3 mo' : 'Healthy cushion';
+  document.getElementById('mRunwayD').className = 'd ' + (runwayMonths < 3 ? 'warn' : '');
+
+  // breakdown bars
+  const maxAmt = Math.max(...twin.breakdown.map(b=>b.amount), 1);
+  document.getElementById('breakdownBars').innerHTML = twin.breakdown.map(b=>`
+    <div class="bar-row">
+      <div class="label">${b.label}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${(b.amount/maxAmt*100).toFixed(0)}%; background:${b.color}"></div></div>
+      <div class="amt">${inr(b.amount)}</div>
+    </div>
+  `).join('');
+
+  // insights — use the backend's plain-language insights when we have them,
+  // otherwise fall back to computing the same ones locally (sample data case).
+  let insights = twin.insights;
+  if(!insights || !insights.length){
+    insights = [];
+    insights.push(`You currently save about ${savingsRate.toFixed(0)}% of your monthly income.`);
+    insights.push(runwayMonths < 3
+      ? `Your emergency fund covers ${runwayMonths.toFixed(1)} months of expenses — below the usual 3-month cushion.`
+      : `Your emergency fund covers ${runwayMonths.toFixed(1)} months of expenses — a solid cushion.`);
+    if(twin.subscriptions){
+      insights.push(`Subscriptions run about ${inr(twin.subscriptions)}/month — worth a periodic review.`);
+    }
+    insights.push(`At this savings rate, a ${inr(twin.debt)} debt clears in roughly ${twin.savings>0?Math.ceil(twin.debt/twin.savings):'—'} months if fully redirected toward it.`);
+  }
+  document.getElementById('insightList').innerHTML = insights.map(t=>`<div class="insight"><span class="b">→</span><span>${t}</span></div>`).join('');
+}
+
+/* ---------- simulator ---------- */
+const amountSlider = document.getElementById('amountSlider');
+const monthsSlider = document.getElementById('monthsSlider');
+const decisionText = document.getElementById('decisionText');
+
+[amountSlider, monthsSlider, decisionText].forEach(el=>{
+  el.addEventListener('input', runSimulation);
+});
+
+let simDebounceTimer = null;
+
+function runSimulation(){
+  const amount = parseInt(amountSlider.value, 10);
+  const months = parseInt(monthsSlider.value, 10);
+  const label = decisionText.value.trim() || 'Make the purchase';
+  document.getElementById('amountVal').textContent = inr(amount);
+  document.getElementById('monthsVal').textContent = months + (months===1?' month':' months');
+  document.getElementById('spendTitle').textContent = '🟡 ' + label;
+
+  // Instant local preview so the slider feels responsive while the
+  // real request (below) is in flight — same formulas the backend uses.
+  applySimResult(localSimulate(amount, months, label));
+
+  // Debounced call to the real backend, which also saves this to history.
+  clearTimeout(simDebounceTimer);
+  simDebounceTimer = setTimeout(async ()=>{
+    if(!authToken) return; // stay on the local preview until signed in
+    try{
+      const { simulation } = await api('/simulate', { method:'POST', body:{ label, amount, months } });
+      applySimResult(simulation.result);
+    }catch(err){
+      console.warn('Simulation request failed:', err.message);
+    }
+  }, 350);
+}
+
+function localSimulate(amount, months, label){
+  const growBalance = twin.balance + twin.savings * months;
+  const spendBalance = twin.balance - amount + twin.savings * months;
+  const emergencyAfterSpend = Math.max(twin.emergencyFund - Math.max(amount - (twin.balance - twin.emergencyFund), 0), 0);
+  const spendRunway = +(emergencyAfterSpend / Math.max(twin.expenses,1)).toFixed(1);
+  const growRunway = twin.runwayMonths ?? +(twin.emergencyFund / Math.max(twin.expenses,1)).toFixed(1);
+  const delayMonths = twin.savings > 0 ? Math.ceil(amount / twin.savings) : months;
+  let risk = 'low';
+  if(spendRunway < 1.5 || spendBalance < 0) risk = 'high';
+  else if(spendRunway < 3) risk = 'medium';
+
+  return {
+    outcomes: {
+      dontBuy: { projectedBalance: Math.round(growBalance), emergencyRunwayMonths: growRunway, totalSaved: Math.round(twin.savings*months) },
+      buy: { projectedBalance: Math.round(spendBalance), emergencyRunwayMonths: spendRunway, goalDelayMonths: delayMonths, risk, label }
+    }
+  };
+}
+
+// Shared renderer for both the instant local preview and the real backend response
+// (they're the same shape: { outcomes: { dontBuy, buy } }).
+function applySimResult(result){
+  const { dontBuy, buy } = result.outcomes;
+
+  document.getElementById('growBalance').textContent = inr(dontBuy.projectedBalance);
+  document.getElementById('growRunway').textContent = dontBuy.emergencyRunwayMonths.toFixed(1) + ' mo';
+  document.getElementById('growSaved').textContent = inr(dontBuy.totalSaved);
+
+  document.getElementById('spendBalance').textContent = inr(buy.projectedBalance);
+  document.getElementById('spendRunway').textContent = buy.emergencyRunwayMonths.toFixed(1) + ' mo';
+  document.getElementById('spendDelay').textContent = '+' + buy.goalDelayMonths + ' mo';
+
+  const riskMap = { low:'low', medium:'med', high:'high' };
+  const riskLabel = { low:'LOW RISK', medium:'MEDIUM RISK', high:'HIGH RISK' };
+  const pill = document.getElementById('spendRiskPill');
+  pill.className = 'risk-pill ' + riskMap[buy.risk];
+  pill.textContent = riskLabel[buy.risk];
+
+  drawFork(dontBuy.projectedBalance, buy.projectedBalance, parseInt(monthsSlider.value,10));
+}
+
+function drawFork(growBalance, spendBalance, months){
+  const svg = document.getElementById('forkSvg');
+  const w = 900, h = 260;
+  const startX = 60, startY = 130;
+  const forkX = 300;
+  const endX = 840;
+
+  const vals = [growBalance, spendBalance];
+  const maxV = Math.max(...vals, 1), minV = Math.min(...vals, 0);
+  const range = Math.max(maxV - minV, 1);
+  const growY = 130 - ((growBalance - minV)/range) * 80;
+  const spendY = 130 + ((spendBalance*-1 + maxV) / range) * 0 + (130 - ((spendBalance - minV)/range) * 80) * 0; // placeholder unused
+
+  const gY = 60 + (1 - (growBalance - minV)/range) * 140;
+  const sY = 60 + (1 - (spendBalance - minV)/range) * 140;
+
+  svg.innerHTML = `
+    <path class="fork-path" d="M ${startX} ${startY} L ${forkX} ${startY}" stroke="#8991AC" stroke-dasharray="4 5"/>
+    <path class="fork-path" d="M ${forkX} ${startY} C ${forkX+180} ${startY}, ${endX-160} ${gY}, ${endX} ${gY}" stroke="#35D0A0"/>
+    <path class="fork-path" d="M ${forkX} ${startY} C ${forkX+180} ${startY}, ${endX-160} ${sY}, ${endX} ${sY}" stroke="#F2B84B"/>
+
+    <circle cx="${startX}" cy="${startY}" r="6" fill="#EDEFF6"/>
+    <text x="${startX}" y="${startY+28}" class="node-label" text-anchor="middle">TODAY</text>
+    <text x="${startX}" y="${startY-16}" class="node-value" fill="#EDEFF6" text-anchor="middle">${inr(twin.balance)}</text>
+
+    <circle cx="${endX}" cy="${gY}" r="6" fill="#35D0A0"/>
+    <text x="${endX}" y="${gY - 16}" class="node-value" fill="#35D0A0" text-anchor="end">${inr(growBalance)}</text>
+    <text x="${endX}" y="${gY + 20}" class="node-label" text-anchor="end">Don't buy · month ${months}</text>
+
+    <circle cx="${endX}" cy="${sY}" r="6" fill="#F2B84B"/>
+    <text x="${endX}" y="${sY - 16}" class="node-value" fill="#F2B84B" text-anchor="end">${inr(spendBalance)}</text>
+    <text x="${endX}" y="${sY + 20}" class="node-label" text-anchor="end">Buy · month ${months}</text>
+
+    <text x="${forkX-4}" y="${startY-14}" class="node-label" text-anchor="end" fill="#5B6280">fork point</text>
+  `;
+}
+
+/* ---------- personal info (inline, replaces the old "connect accounts" section) ---------- */
+const dashProfileMsg = document.getElementById('dashProfileMsg');
+const dashProfileSavedNote = document.getElementById('dashProfileSavedNote');
+const dashLoanRows = document.getElementById('dashLoanRows');
+const dashAssetRows = document.getElementById('dashAssetRows');
+const dashLoanEmptyNote = document.getElementById('dashLoanEmptyNote');
+const dashAssetEmptyNote = document.getElementById('dashAssetEmptyNote');
+
+let loanState = [];   // [{ id, label, principal, emi, tenureRemainingMonths }]
+let assetState = [];  // [{ id, label, type, value, monthlyIncome }]
+let rowIdCounter = 0;
+let personalInfoLoaded = false;
+
+const ASSET_TYPE_OPTIONS = [
+  { value:'sip', label:'SIP / Mutual Fund' },
+  { value:'fd', label:'Fixed Deposit' },
+  { value:'rental', label:'Rental property' },
+  { value:'stocks', label:'Stocks' },
+  { value:'other', label:'Other' }
+];
+
+function renderEntryRows(container, emptyNote, state, fields, onRemove){
+  container.innerHTML = '';
+  emptyNote.style.display = state.length ? 'none' : 'block';
+  state.forEach((entry) => {
+    const row = document.createElement('div');
+    row.className = 'entry-row';
+    row.dataset.rowId = entry._rowId;
+
+    fields.forEach(({ key, label, type, options }) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'entry-field';
+      const lbl = document.createElement('label');
+      lbl.textContent = label;
+      let input;
+      if(type === 'select'){
+        input = document.createElement('select');
+        options.forEach(({ value, label: optLabel }) => {
+          const opt = document.createElement('option');
+          opt.value = value;
+          opt.textContent = optLabel;
+          input.appendChild(opt);
+        });
+        input.value = entry[key] || options[0].value;
+        input.addEventListener('change', () => { entry[key] = input.value; });
+      } else {
+        input = document.createElement('input');
+        input.type = type;
+        if(type === 'number'){ input.min = '0'; }
+        input.value = entry[key] ?? '';
+        input.addEventListener('input', () => { entry[key] = type === 'number' ? Number(input.value) || 0 : input.value; });
+      }
+      wrap.appendChild(lbl);
+      wrap.appendChild(input);
+      row.appendChild(wrap);
+    });
+
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'entry-remove';
+    removeBtn.textContent = '×';
+    removeBtn.addEventListener('click', () => onRemove(entry._rowId));
+    row.appendChild(removeBtn);
+
+    container.appendChild(row);
+  });
+}
+
+function renderLoanRows(){
+  renderEntryRows(dashLoanRows, dashLoanEmptyNote, loanState, [
+    { key:'label', label:'Loan name', type:'text' },
+    { key:'principal', label:'Principal (₹)', type:'number' },
+    { key:'emi', label:'EMI/month (₹)', type:'number' },
+    { key:'tenureRemainingMonths', label:'Months left', type:'number' }
+  ], (rowId) => { loanState = loanState.filter(l => l._rowId !== rowId); renderLoanRows(); });
+}
+
+function renderAssetRows(){
+  renderEntryRows(dashAssetRows, dashAssetEmptyNote, assetState, [
+    { key:'label', label:'Asset name', type:'text' },
+    { key:'type', label:'Type', type:'select', options: ASSET_TYPE_OPTIONS },
+    { key:'value', label:'Current value (₹)', type:'number' },
+    { key:'monthlyIncome', label:'Income/month (₹)', type:'number' }
+  ], (rowId) => { assetState = assetState.filter(a => a._rowId !== rowId); renderAssetRows(); });
+}
+
+document.getElementById('dashAddLoanBtn').addEventListener('click', () => {
+  loanState.push({ _rowId: ++rowIdCounter, label:'', principal:0, emi:0, tenureRemainingMonths:0 });
+  renderLoanRows();
+});
+document.getElementById('dashAddAssetBtn').addEventListener('click', () => {
+  assetState.push({ _rowId: ++rowIdCounter, label:'', type:'other', value:0, monthlyIncome:0 });
+  renderAssetRows();
+});
+
+// Called once per sign-in to populate the inline panel with whatever the
+// user has already saved (empty on a brand-new account).
+async function loadPersonalInfo(){
+  dashProfileMsg.textContent = '';
+  dashProfileSavedNote.textContent = '';
+  try{
+    const { profile } = await api('/profile');
+    document.getElementById('dashSalaryAmount').value = profile.salary?.amount || '';
+    document.getElementById('dashSalaryFrequency').value = profile.salary?.frequency || 'monthly';
+    loanState = (profile.loans || []).map(l => ({ ...l, _rowId: ++rowIdCounter }));
+    assetState = (profile.assets || []).map(a => ({ ...a, _rowId: ++rowIdCounter }));
+    renderLoanRows();
+    renderAssetRows();
+    personalInfoLoaded = true;
+  }catch(err){
+    dashProfileMsg.textContent = err.message;
+  }
+}
+
+document.getElementById('dashProfileSaveBtn').addEventListener('click', async () => {
+  if(!requireAuthOrWarn()) return;
+
+  const btn = document.getElementById('dashProfileSaveBtn');
+  dashProfileMsg.textContent = '';
+  dashProfileSavedNote.textContent = '';
+  btn.disabled = true; btn.textContent = 'Saving…';
+
+  const body = {
+    salary: {
+      amount: Number(document.getElementById('dashSalaryAmount').value) || 0,
+      frequency: document.getElementById('dashSalaryFrequency').value
+    },
+    loans: loanState.map(({ _rowId, ...rest }) => rest),
+    assets: assetState.map(({ _rowId, ...rest }) => rest)
+  };
+
+  try{
+    await api('/profile', { method:'PUT', body });
+    dashProfileSavedNote.textContent = 'Saved.';
+    updateTwinStatus();
+  }catch(err){
+    dashProfileMsg.textContent = err.message;
+  }finally{
+    btn.disabled = false; btn.textContent = 'Save my info';
+  }
+});
+
+/* ---------- AI chat widget ---------- */
+const chatWidget = document.getElementById('chatWidget');
+const chatPanel = document.getElementById('chatPanel');
+const chatToggleBtn = document.getElementById('chatToggleBtn');
+const chatCloseBtn = document.getElementById('chatCloseBtn');
+const chatMessages = document.getElementById('chatMessages');
+const chatForm = document.getElementById('chatForm');
+const chatInput = document.getElementById('chatInput');
+const chatSendBtn = document.getElementById('chatSendBtn');
+
+let chatHistory = []; // [{role:'user'|'assistant', content:string}] — in-memory only
+
+function appendChatMsg(role, text){
+  const div = document.createElement('div');
+  div.className = `chat-msg ${role}`;
+  div.textContent = text;
+  chatMessages.appendChild(div);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+  return div;
+}
+
+chatToggleBtn.addEventListener('click', ()=>{
+  const isOpen = chatPanel.classList.toggle('open');
+  if(isOpen) chatInput.focus();
+});
+chatCloseBtn.addEventListener('click', ()=> chatPanel.classList.remove('open'));
+
+chatForm.addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const message = chatInput.value.trim();
+  if(!message) return;
+
+  if(!authToken){
+    appendChatMsg('error', 'Sign in first — the assistant needs your twin data to give useful answers.');
+    openAuthModal('login');
+    return;
+  }
+
+  appendChatMsg('user', message);
+  chatInput.value = '';
+  chatInput.disabled = true;
+  chatSendBtn.disabled = true;
+  const typingEl = appendChatMsg('typing', 'Thinking…');
+
+  try{
+    const { reply } = await api('/chat', { method:'POST', body:{ message, history: chatHistory } });
+    typingEl.remove();
+    appendChatMsg('assistant', reply);
+    chatHistory.push({ role:'user', content: message });
+    chatHistory.push({ role:'assistant', content: reply });
+    if(chatHistory.length > 20) chatHistory = chatHistory.slice(-20); // keep last 10 turns
+  }catch(err){
+    typingEl.remove();
+    appendChatMsg('error', err.message || 'Something went wrong. Please try again.');
+  }finally{
+    chatInput.disabled = false;
+    chatSendBtn.disabled = false;
+    chatInput.focus();
+  }
+});
+
+updateTwinStatus();
+renderDashboard();
+runSimulation();
+</script>
+
+</body>
+</html>

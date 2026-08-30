@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+src/data/db.json
+*.log
+npm-debug.log*
+.DS_Store
+.vscode/
+.idea/
+dist/
+coverage/

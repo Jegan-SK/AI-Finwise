@@ -1,0 +1,119 @@
+{
+  "users": [
+    {
+      "id": "user_mtelouyu",
+      "name": "Jegan",
+      "email": "jegan.sk2007@gmail.com",
+      "passwordHash": "$2a$10$nN/2SjM/TOn/0fXGtHqoOezgVsiH5xXo971x0uLiH8Gk60FBZpMU.",
+      "createdAt": "2026-08-29T16:35:01.757Z"
+    },
+    {
+      "id": "user_mtelouyv",
+      "name": "jegan sk",
+      "email": "skj53292@gmail.com",
+      "passwordHash": "$2a$10$.uPD2tfC/WW2gJGCC120hu.cayXpqPm9FbY2DejpYKuvUo8fc.K.a",
+      "createdAt": "2026-08-29T18:43:44.083Z"
+    },
+    {
+      "id": "user_mtfam2x4",
+      "name": "bibc",
+      "email": "AD@bh.com",
+      "passwordHash": "$2a$10$AyoUB0Xs1dRa4uFCfBpQe.yrIvIK8IVDpXDpnuzb7Lm0e/79drHQm",
+      "createdAt": "2026-08-30T04:17:24.059Z"
+    },
+    {
+      "id": "user_mtfam2x5",
+      "name": "Jeg",
+      "email": "jeev@gmail.com",
+      "passwordHash": "$2a$10$h6iIheZnAV7iQeLxdmyTpOIPNlD.easpvV8WN/Yf.UhbcEjYcGvXC",
+      "createdAt": "2026-08-30T04:17:54.466Z"
+    },
+    {
+      "id": "user_mtfam2x6",
+      "name": "jegan sk",
+      "email": "jeeva@gmail.com",
+      "passwordHash": "$2a$10$gI3yD.YISDPZbqlDGZ.zyeBwS0zGb3TvqZ3Zjq0yxbAaGEgAx/5ve",
+      "createdAt": "2026-08-30T04:23:58.637Z"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "acct_mtf76gye",
+      "userId": "user_mtelouyv",
+      "type": "bank",
+      "provider": "MockBank Connect",
+      "snapshot": {
+        "balance": 124125,
+        "monthlyIncome": 64814,
+        "monthlyExpenses": 40685,
+        "recurringBills": 18600
+      },
+      "connectedAt": "2026-08-30T04:13:09.295Z"
+    }
+  ],
+  "transactions": [],
+  "simulations": [
+    {
+      "id": "sim_mtfbqlny",
+      "userId": "user_mtfam2x5",
+      "label": "Buy a laptop",
+      "amount": 90000,
+      "months": 6,
+      "result": {
+        "horizonMonths": 6,
+        "baseline": {
+          "balance": 124000,
+          "monthlySavings": 473800
+        },
+        "outcomes": {
+          "dontBuy": {
+            "path": "dont_buy",
+            "label": "Don't buy",
+            "projectedBalance": 2966800,
+            "totalSaved": 2842800,
+            "emergencyRunwayMonths": 1.7,
+            "risk": "low"
+          },
+          "buy": {
+            "path": "buy",
+            "label": "Buy a laptop",
+            "amount": 90000,
+            "projectedBalance": 2876800,
+            "emergencyRunwayMonths": 0.8,
+            "goalDelayMonths": 1,
+            "risk": "high"
+          }
+        }
+      },
+      "createdAt": "2026-08-30T04:46:22.115Z"
+    }
+  ],
+  "profile": [
+    {
+      "userId": "user_mtfam2x5",
+      "salary": {
+        "amount": 500000,
+        "frequency": "monthly"
+      },
+      "loans": [
+        {
+          "id": "loan_0_1788065166718",
+          "label": "mane",
+          "principal": 40000,
+          "emi": 4466,
+          "tenureRemainingMonths": 6
+        }
+      ],
+      "assets": [
+        {
+          "id": "asset_0_1788065166718",
+          "label": "rent",
+          "type": "rental",
+          "value": 4000000,
+          "monthlyIncome": 15000
+        }
+      ],
+      "updatedAt": "2026-08-30T04:46:06.718Z"
+    }
+  ]
+}
