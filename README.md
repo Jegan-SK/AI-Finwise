@@ -29,23 +29,38 @@ Server listens on `http://localhost:4000` by default.
 ## Architecture
 
 ```
-server.js                  Express app, route mounting, error handling
-src/
-  db.js                    Minimal JSON-file datastore + id generator
-  middleware/
-    auth.js                JWT verification (requireAuth)
-    errorHandler.js        404 + centralized error responses
-  routes/
-    auth.js                POST /register, /login
-    accounts.js             GET /, POST /connect, DELETE /:type
-    statements.js            POST /upload, GET /transactions
-    twin.js                  GET /  (aggregated financial twin)
-    simulate.js               POST /, GET /history
-  services/
-    mockProviders.js        Stand-ins for real Account Aggregator/Plaid APIs
-    csvParser.js             CSV -> normalized transactions + categorization
-    twinBuilder.js           accounts + transactions -> twin snapshot + insights
-    simulator.js             twin + decision -> forked buy/don't-buy projection
+finwise/
+├── backend/
+│   ├── src/
+│   │   ├── data/
+│   │   │   └── db.json
+│   │   ├── middleware/
+│   │   │   ├── auth.js
+│   │   │   └── errorHandler.js
+│   │   ├── routes/
+│   │   │   ├── auth.js
+│   │   │   ├── accounts.js
+│   │   │   ├── statements.js
+│   │   │   ├── twin.js
+│   │   │   ├── simulate.js
+│   │   │   ├── profile.js
+│   │   │   └── chat.js
+│   │   ├── services/
+│   │   │   ├── mockProviders.js
+│   │   │   ├── csvParser.js
+│   │   │   ├── twinBuilder.js
+│   │   │   └── simulator.js
+│   │   └── db.js
+│   ├── server.js
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── .env.example
+│   ├── .env
+│   ├── .gitignore
+│   └── README.md
+│
+└── frontend/
+    └── index.html
 ```
 
 The **twin builder** is the core aggregation point: it takes whatever mix of
